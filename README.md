@@ -1,6 +1,19 @@
 # 6338 Toolkit
 
-Bilgisayarın kapalıyken bir bulut terminalinde çalıştırılabilen iki ayrı araç. Bu depo kurulum dosyalarını içerir, üçüncü taraf depoları kopyalamaz. YouTube bağlantısı veya otomatik yayın yoktur.
+Bu depo GitHub kaynaklı araçların kurulum dosyalarını ve sürüm kayıtlarını içerir. Üçüncü taraf kaynak kodunu veya kurulu program dosyalarını kopyalamaz. Depoyu indirmek araçları otomatik kurmaz.
+
+## GitHub kurulum envanteri
+
+| Araç ve kaynak | Doğrulanan durum | Bu depodaki dosyalar |
+| --- | --- | --- |
+| [MoneyPrinterTurbo 1.3.11](https://github.com/harry0703/MoneyPrinterTurbo) | Bulutta kuruldu ve MP4 üretimi test edildi. | [Video kurulumu](video/README.md) |
+| [Vercel Skills CLI 1.9.0](https://github.com/vercel-labs/skills/releases/tag/v1.9.0) | Bulutta kuruldu ve arama test edildi. Arama sonuçlarından bir skill kurulmadı. | [Paket ve sürüm](skills/package.json) |
+| [LangGraph 1.2.24](https://github.com/langchain-ai/langgraph) | Windows Creator Stack içinde çoklu ajan akışı test edildi. | [Creator Stack kurulumu](creator-stack/README.md) ve [sabit bağımlılık](creator-stack/agents/pyproject.toml) |
+| [RTK 1.2.1](https://github.com/rtk-ai/rtk/releases/tag/v1.2.1) | Windows Creator Stack içinde terminal çıktısı için test edildi. | [RTK kurulumu](creator-stack/token/README.md) |
+
+**Ayrı kurulum kaydı:** [REA 6.8.0](https://github.com/morluto/rea) Windows Codex’e kayıtlı olarak doğrulandı. Canlı bağlantısı test edilmedi. Burada yalnızca kaynak ve durum kaydı var.
+
+Bu listede ChatGPT eklentileri, hesap bağlantıları veya erişim anahtarları yoktur. Bu depo YouTube’a yükleme veya otomatik yayın yapmaz.
 
 ## 1. Video üretimi
 
