@@ -1,53 +1,73 @@
-# 6338 Kurulum
+# 6338 deposunu Claude Code ile kur
 
-Bu sayfayı paylaşabilirsin. Depoyu klonlamak gerekmez. Bir bağlantıyı açmak bilgisayarına yazılım kurmaz; aşağıda istediğin skill'in komutunu kendin çalıştırırsın.
+Bu sayfa terminal erişimi olan **Claude Code** içindir. Normal Claude sohbetinde bağlantıyı açmak bilgisayarına kurulum yapmaz. Kurulum alıcının kendi bilgisayarında veya açık Claude Code çalışma ortamında yapılır; hesaplar, anahtarlar ve mevcut Codex ayarları taşınmaz.
 
-- [Caveman, Find Skills ve Ponytail](#caveman-find-skills-ve-ponytail)
-- [Impeccable](#impeccable)
-- [Graphify](#graphify)
-- [Diğer araçlar](#diger-araclar)
+## Claude Code'a verilecek komut
 
-## Başlamadan önce
+Aşağıdaki metni Claude Code'a yapıştır. Kurulum izinleri çıkarsa onaylamadan önce komutu incele.
 
-Codex'i aç. Windows'ta PowerShell'i, macOS/Linux'ta terminali kullan. Komutları, skill'leri kullanmak istediğin **kendi proje klasöründe** çalıştır. İlk dört skill için [Node.js 22.20 veya üzeri](https://nodejs.org/), GitHub kaynaklarını indirmek için [Git](https://git-scm.com/downloads), Graphify için [uv](https://docs.astral.sh/uv/getting-started/installation/) gerekir. Yalnız kullanacağın araçların önkoşullarını kur. Kaynakları incele ve yalnızca güvendiğin komutları çalıştır.
-
-## Caveman, Find Skills ve Ponytail
-
-İstediğin satırı kopyalayıp çalıştır veya üçü için bloğun tamamını kopyala. Kurulum onayı çıkarsa seçimi kontrol et.
-
-```powershell
-npx skills@1.9.0 add JuliusBrussee/caveman --skill caveman -a codex
-npx skills@1.9.0 add vercel-labs/skills --skill find-skills -a codex
-npx skills@1.9.0 add DietrichGebert/ponytail --skill ponytail -a codex
+```text
+https://github.com/oralkaan12345-source/6338 depomu yeni bir 6338 klasörüne klonla. KURULUM.md dosyasını oku. İşletim sistemimi ve önkoşulları kontrol et; Claude Code için belgelenmiş beş skilli, Creator Stack'i, LangGraph'i, RTK'yı, Vercel Skills CLI'ı, FFmpeg'i ve uyumluysa MoneyPrinterTurbo'yu kur. Önce proje kapsamını kullan, mevcut kurulumların üzerine yazma. REA için ayrı onay iste. Kurulumları güvenli örneklerle doğrula ve hangilerinin çalıştığını, hangilerinin eksik kaldığını yaz. Hesap bağlama, video yükleme, GitHub'a değişiklik yollama veya izinleri gevşetme.
 ```
 
-Varsayılan kapsam bu projedir. Bu üç skill'i tüm yerel Codex projelerin için kurmayı tercih edersen, istediğin satıra `-g` ekle. [Vercel Skills kurulum belgeleri](https://github.com/vercel-labs/skills#install-a-skill).
+## 1. Depoyu aç ve önkoşulları kontrol et
 
-## Impeccable
-
-```powershell
-npx impeccable install --no-hooks
+```bash
+git clone https://github.com/oralkaan12345-source/6338.git
+cd 6338
 ```
 
-Kurulum menüsünde Codex'i ve istediğin kapsamı seç. Bu komut otomatik tasarım kontrollerini kurmadan skill'i ekler. [Impeccable kurulum rehberi](https://impeccable.style/tutorials/getting-started/).
+- [Git](https://git-scm.com/downloads), [Node.js 22.20+](https://nodejs.org/), [uv](https://docs.astral.sh/uv/getting-started/installation/), Creator Stack için Python 3.11–3.13 (aşağıda 3.13) ve [FFmpeg/ffprobe](https://ffmpeg.org/download.html).
+- **Windows:** Skill'leri Claude Code'u çalıştırdığın ortamda kur. Claude Code Windows'ta çalışıyorsa yerel skill'ler Windows'a kurulur. MoneyPrinterTurbo için ayrı bir Linux/WSL terminali kullan; WSL'de aynı depoyu yeniden klonlayabilir veya erişilebilen kopyayı açabilirsin. Windows'taki bir skill WSL'ye otomatik taşınmaz.
+- Sistem genelinde kurulum, mevcut skill değişikliği, yeni hook veya MCP sunucusu gerekiyorsa önce yerel kullanıcıya neyin değişeceğini göster. Çalışan mevcut kurulumu koru. Ayrı hesap bağlama gerekmez.
 
-## Graphify
+## 2. Beş Claude Code skill'ini kur
 
-```powershell
-uv tool install graphifyy
-graphify install --project --platform codex
+Aşağıdaki ilk üç komut, varsayılan olarak yalnızca açık projeyi hedefler. Tüm projelere kurmak için kullanıcı isterse `-g` eklenebilir.
+
+```bash
+npx skills@1.9.0 add JuliusBrussee/caveman --skill caveman -a claude-code
+npx skills@1.9.0 add vercel-labs/skills --skill find-skills -a claude-code
+npx skills@1.9.0 add DietrichGebert/ponytail --skill ponytail -a claude-code
 ```
 
-İlk satır komut satırı aracını kullanıcı hesabına, ikinci satır Codex entegrasyonunu açık proje klasörüne kurar. `graphify` bulunamazsa üreticinin [kurulum ve PATH rehberine](https://github.com/Graphify-Labs/graphify#install) bak. Bu adım mevcut projeye dosyalar ekleyebilir; kurulumdan sonra değişiklikleri gözden geçir.
+**Impeccable:** `npx impeccable install --no-hooks` çalıştır ve menüden **Claude Code** ile **proje kapsamını** seç. [Üreticinin kurulum rehberi](https://impeccable.style/tutorials/getting-started/).
 
-## Kurulumdan sonra
+**Graphify:** `uv tool install graphifyy` ile CLI'ı kur. Ardından proje klasöründe `graphify claude install --project` çalıştır. Bu entegrasyon proje koduna dokunmadan proje ayarları ekleyebilir; önce ilgili [Graphify kurulum belgelerini](https://github.com/Graphify-Labs/graphify#install) incele. Claude hook onayı gösterirse kullanıcı karar verir. Komut bulunamazsa aynı belgelerdeki PATH adımlarına bak.
 
-Codex'te projeyi yeniden aç. Yeni sohbette `$` yazıp kurduğun skill'i seç. Örneğin `$find-skills` veya `$impeccable`. Bu adımlar hesap bağlamaz ve bu depoya erişim anahtarı eklemeni gerektirmez.
+## 3. Creator Stack, LangGraph, RTK ve Skills CLI
 
-<a id="diger-araclar"></a>
+Komutları klonun kökünden çalıştır:
 
-## Diğer araçlar
+```bash
+uv sync --locked --project creator-stack/agents --python 3.13
+uv run --locked --project creator-stack/agents --python 3.13 python creator-stack/agents/pipeline.py --brief creator-stack/agents/examples/ay-evreleri.json
+npm ci --prefix skills --ignore-scripts --no-audit --no-fund
+npm --prefix skills run find -- pdf
+ffmpeg -version
+ffprobe -version
+```
 
-- [MoneyPrinterTurbo ve FFmpeg ile video üretimi](video/README.md)
-- [Creator Stack: LangGraph, RTK ve YouTube Studio için yerel taslak](creator-stack/README.md)
-- [Kurulu araçların ve kaynaklarının dökümü](README.md#github-kurulum-envanteri)
+Creator Stack'i Claude Code'da kullanmak için `creator-stack/skills/creator-stack/SKILL.md` dosyasını bu klonun `.claude/skills/creator-stack/SKILL.md` konumuna kopyala; hedef zaten varsa üzerine yazma. Claude Code'u klonun kökünde yeniden açıp `/creator-stack` komutuyla çağır. **`install-codex-skill.ps1` Claude Code için kullanılmaz.** [Claude Code skill kapsamları](https://code.claude.com/docs/en/skills).
+
+- **RTK, Windows x64 / PowerShell:** `.\creator-stack\token\install-windows.ps1`
+- **RTK, Linux x86_64 veya x86_64 WSL:** `bash creator-stack/token/install-linux.sh`
+- **Diğer sistemler:** Bu deponun sabit sürümlü RTK betikleri bunları hedeflemez. [RTK 1.2.1 resmî indirmelerinde](https://github.com/rtk-ai/rtk/releases/tag/v1.2.1) uyumlu paket olup olmadığına bak.
+- [Creator Stack kullanım rehberi](creator-stack/README.md). Akış yerel taslak üretir; YouTube hesabı bağlamaz ve yayın yapmaz.
+
+## 4. MoneyPrinterTurbo ve video testi
+
+Linux/WSL terminalinde klonun kökünden:
+
+```bash
+bash video/setup.sh
+bash video/smoke-test.sh /tmp/6338-video-smoke.mp4
+```
+
+İlk komut sabitlenmiş MoneyPrinterTurbo sürümünü kurar. İkinci komut ayrı bir FFmpeg örnek testi yapar; tek başına MoneyPrinterTurbo ile video üretildiğini kanıtlamaz. MoneyPrinterTurbo örnek üretim ve sürüm kontrolü için [video rehberini](video/README.md) izle. Gerekli ortam yoksa bu adımı kurulmuş sayma.
+
+## 5. REA ve son kontrol
+
+REA burada kurulum kaydı olarak yer alır, diğer araçlar için gerekmez. Kullanıcı özellikle onaylarsa [REA'nın resmî kurulum sayfasından](https://rea.tools/get-started/) Claude Code'u seç. MCP kaydını ve canlı bağlantıyı ayrı ayrı doğrula; yalnızca yükleyicinin bitmesini bağlantının çalıştığı sanma.
+
+Claude Code'u yeniden aç. Projede `/caveman`, `/find-skills`, `/ponytail`, `/impeccable`, `/graphify` ve `/creator-stack` komutlarının göründüğünü kontrol et. Sonuçta **kuruldu**, **test edildi** ve **eksik** durumlarını ayrı yaz. Bu rehber kurulum yolunu belgeler; alıcının bilgisayarında test yapıldığı anlamına gelmez.
