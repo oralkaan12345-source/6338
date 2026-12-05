@@ -1,5 +1,9 @@
 # 6338 Toolkit
 
+**[Claude Code ile kur →](KURULUM.md)**
+
+Bu depoyu birine gönderiyorsan, kurulum sayfasındaki hazır metni Claude Code’a yapıştırabilir. Sayfa depoyu klonlamayı, Claude Code skill’lerini ve diğer araçların kurulumunu kapsar.
+
 Bu depo GitHub kaynaklı araçların kurulum dosyalarını ve sürüm kayıtlarını içerir. Üçüncü taraf kaynak kodunu veya kurulu program dosyalarını kopyalamaz. Depoyu indirmek araçları otomatik kurmaz.
 
 ## GitHub kurulum envanteri
