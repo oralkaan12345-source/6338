@@ -1,6 +1,6 @@
 # 6338 Toolkit
 
-**[Claude Code ile kur →](KURULUM.md)**
+**[Claude Code skill’lerini kur veya paylaş →](CLAUDE-SKILLS.md)** · [Tüm GitHub skill envanteri](SKILL-ENVANTERI.md) · [Tam araç kurulumu](KURULUM.md)
 
 Bu depoyu birine gönderiyorsan, kurulum sayfasındaki hazır metni Claude Code’a yapıştırabilir. Sayfa depoyu klonlamayı, Claude Code skill’lerini ve diğer araçların kurulumunu kapsar.
 
@@ -19,7 +19,7 @@ Bu depo GitHub kaynaklı araçların kurulum dosyalarını ve sürüm kayıtlar�
 
 Bu listede ChatGPT eklentileri, hesap bağlantıları veya erişim anahtarları yoktur. Bu depo YouTube’a yükleme veya otomatik yayın yapmaz.
 
-### Windows Codex'te son eklenen 5 skill
+### Genel kullanım için son eklenen 5 skill
 
 Bu beş skill'in Windows Codex'te kurulu olduğu 5 Aralık 2026'da doğrulandı. Bağlantılar özgün GitHub kaynaklarını gösterir; yerel dosyalar veya kullanıcı ayarları bu depoya kopyalanmadı.
 
