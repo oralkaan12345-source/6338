@@ -15,6 +15,18 @@ Bu depo GitHub kaynaklı araçların kurulum dosyalarını ve sürüm kayıtlar�
 
 Bu listede ChatGPT eklentileri, hesap bağlantıları veya erişim anahtarları yoktur. Bu depo YouTube’a yükleme veya otomatik yayın yapmaz.
 
+### Windows Codex'te son eklenen 5 skill
+
+Bu beş skill'in Windows Codex'te kurulu olduğu 5 Aralık 2026'da doğrulandı. Bağlantılar özgün GitHub kaynaklarını gösterir; yerel dosyalar veya kullanıcı ayarları bu depoya kopyalanmadı.
+
+| Skill | GitHub kaynağı | Ne yapar? |
+| --- | --- | --- |
+| `caveman` | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman) | Teknik bilgiyi koruyarak daha kısa yanıtlar verir. |
+| `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills) | İhtiyaca göre skill bulur. Yukarıdaki Skills CLI ile aynı depodan gelir ama ayrı bir skill'dir. |
+| `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Bir projenin dosyaları ve kodu arasındaki ilişkileri haritalar. Yerel sürüm kaydı: `0.9.126`. |
+| `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Arayüz tasarımı ve kullanıcı deneyimi için inceleme ve düzenleme rehberi sağlar. |
+| `ponytail` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail/tree/main/skills/ponytail) | Gereksiz kod ve bağımlılık eklemeden çalışan en basit çözümü hedefler. |
+
 ## 1. Video üretimi
 
 [MoneyPrinterTurbo 1.3.11](https://github.com/harry0703/MoneyPrinterTurbo), 9:16 MP4 hazırlamak için seçildi. Hazır görselleri, ses ve altyazıyı birleştirir; kendi başına yeni fotogerçekçi sahne üretmekle aynı şey değildir. Kurulum, sabit kaynak sürümü ve örnek komutlar: [video/README.md](video/README.md).
