@@ -3,7 +3,7 @@
 **Paylaşılacak sayfa bu.** Burada yalnızca Claude Code için kurulum yolu olan skill'ler var. Tarayıcıda linki açmak kendiliğinden kurulum yapmaz. Claude Code'da, skill'leri kullanacağın proje açıkken aşağıdaki metni yapıştır.
 
 ```text
-https://github.com/oralkaan12345-source/6338/blob/main/CLAUDE-SKILLS.md sayfasındaki Genel kullanım bölümünde bulunan 5 skilli bu Claude Code projesine kur: caveman, find-skills, graphify, impeccable ve ponytail. Resmî kaynak ve komutları kontrol et. Önce eksik önkoşulları ve yapılacak değişiklikleri göster. Var olan dosyaların üzerine yazma. İsteğe bağlı paketleri, hesap bağlantılarını, MCP sunucularını ve hook'ları açık onayım olmadan etkinleştirme. Sonunda kurulanları ve takılanları ayrı ayrı bildir.
+https://github.com/oralkaan12345-source/6338/blob/main/CLAUDE-SKILLS.md sayfasındaki Genel kullanım bölümünde bulunan 4 skilli bu Claude Code projesine kur: caveman, find-skills, impeccable ve ponytail. Graphify entegrasyonunu veya CLI'ını otomatik kurma; ayrı onayım olmadan Graphify kurulum komutlarını çalıştırma. Resmî kaynak ve komutları kontrol et. Önce eksik önkoşulları ve yapılacak değişiklikleri göster. Var olan dosyaların üzerine yazma. İsteğe bağlı paketleri, hesap bağlantılarını, MCP sunucularını ve hook'ları açık onayım olmadan etkinleştirme. Sonunda kurulanları ve takılanları ayrı ayrı bildir.
 ```
 
 ## Genel kullanım
@@ -16,9 +16,14 @@ npx skills@1.9.0 add vercel-labs/skills --skill find-skills -a claude-code
 npx skills@1.9.0 add DietrichGebert/ponytail --skill ponytail -a claude-code
 ```
 
-- **Impeccable:** `npx impeccable install --no-hooks` çalıştır, Claude Code ve proje kapsamını seç. [Resmî rehber](https://impeccable.style/tutorials/getting-started/).
-- **Graphify:** [uv](https://docs.astral.sh/uv/getting-started/installation/) ile `uv tool install graphifyy`, sonra projede `graphify claude install --project`. Entegrasyon proje ayarı ekleyebilir ve hook onayı isteyebilir. İstenmiyorsa hook'u etkinleştirme. [Resmî Graphify rehberi](https://github.com/Graphify-Labs/graphify#install).
-- Claude Code'u yeniden aç. Bu beş skill'i `/` menüsünde isimleriyle kontrol et.
+- **Impeccable:** `npx impeccable install --no-hooks` çalıştır, Claude Code ve proje kapsamını seç. [Resmî rehber](https://impeccable.style/tutorials/getting-started/). 
+- Claude Code'u yeniden aç. Bu dört skill'i `/` menüsünde isimleriyle kontrol et.
+
+## Graphify (ayrı onayla)
+
+Graphify Claude Code ile uyumludur, ancak varsayılan dört skill'in dışında. Standart proje kurulumu Claude'un proje talimatlarını günceller ve `.claude/settings.json` dosyasına PreToolUse ve SessionStart hook'ları (belirli olaylarda çalışan komutlar) yazar. Ayar değişikliklerini istemiyorsan bu adımı atla.
+
+Bu değişiklikleri **önceden açıkça onayladıysan**, [uv](https://docs.astral.sh/uv/getting-started/installation/) ile önce `uv tool install graphifyy`, ardından hedef projede `graphify claude install --project` çalıştır. Sonrasında ayar farkını incele ve Claude Code'da `/graphify` komutunu kontrol et. [Graphify kurulum belgeleri](https://github.com/Graphify-Labs/graphify#install) · [Hook'ları yazan kaynak kod](https://github.com/Graphify-Labs/graphify/blob/v8/graphify/install.py#L2432).
 
 ## İsteğe bağlı Claude Code paketleri
 
