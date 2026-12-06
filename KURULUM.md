@@ -7,7 +7,7 @@ Bu sayfa terminal erişimi olan **Claude Code** içindir. Normal Claude sohbetin
 Aşağıdaki metni Claude Code'a yapıştır. Kurulum izinleri çıkarsa onaylamadan önce komutu incele.
 
 ```text
-https://github.com/oralkaan12345-source/6338 depomu yeni bir 6338 klasörüne klonla. KURULUM.md dosyasını oku. İşletim sistemimi ve önkoşulları kontrol et; Claude Code için belgelenmiş beş skilli, Creator Stack'i, LangGraph'i, RTK'yı, Vercel Skills CLI'ı, FFmpeg'i ve uyumluysa MoneyPrinterTurbo'yu kur. Önce proje kapsamını kullan, mevcut kurulumların üzerine yazma. REA için ayrı onay iste. Kurulumları güvenli örneklerle doğrula ve hangilerinin çalıştığını, hangilerinin eksik kaldığını yaz. Hesap bağlama, video yükleme, GitHub'a değişiklik yollama veya izinleri gevşetme.
+https://github.com/oralkaan12345-source/6338 depomu yeni bir 6338 klasörüne klonla. KURULUM.md dosyasını oku. İşletim sistemimi ve önkoşulları kontrol et; Claude Code için belgelenmiş dört temel skilli (caveman, find-skills, impeccable, ponytail), Creator Stack'i, LangGraph'i, RTK'yı, Vercel Skills CLI'ı, FFmpeg'i ve uyumluysa MoneyPrinterTurbo'yu kur. Önce proje kapsamını kullan, mevcut kurulumların üzerine yazma. Graphify entegrasyonu ve REA için ayrı onay iste; onay olmadan ilgili kurulum komutlarını çalıştırma. Kurulumları güvenli örneklerle doğrula ve hangilerinin çalıştığını, hangilerinin eksik kaldığını yaz. Hesap bağlama, video yükleme, GitHub'a değişiklik yollama veya izinleri gevşetme.
 ```
 
 ## 1. Depoyu aç ve önkoşulları kontrol et
@@ -21,7 +21,7 @@ cd 6338
 - **Windows:** Skill'leri Claude Code'u çalıştırdığın ortamda kur. Claude Code Windows'ta çalışıyorsa yerel skill'ler Windows'a kurulur. MoneyPrinterTurbo için ayrı bir Linux/WSL terminali kullan; WSL'de aynı depoyu yeniden klonlayabilir veya erişilebilen kopyayı açabilirsin. Windows'taki bir skill WSL'ye otomatik taşınmaz.
 - Sistem genelinde kurulum, mevcut skill değişikliği, yeni hook veya MCP sunucusu gerekiyorsa önce yerel kullanıcıya neyin değişeceğini göster. Çalışan mevcut kurulumu koru. Ayrı hesap bağlama gerekmez.
 
-## 2. Beş Claude Code skill'ini kur
+## 2. Claude Code skill'lerini kur
 
 Aşağıdaki ilk üç komut, varsayılan olarak yalnızca açık projeyi hedefler. Tüm projelere kurmak için kullanıcı isterse `-g` eklenebilir.
 
@@ -33,7 +33,7 @@ npx skills@1.9.0 add DietrichGebert/ponytail --skill ponytail -a claude-code
 
 **Impeccable:** `npx impeccable install --no-hooks` çalıştır ve menüden **Claude Code** ile **proje kapsamını** seç. [Üreticinin kurulum rehberi](https://impeccable.style/tutorials/getting-started/).
 
-**Graphify:** `uv tool install graphifyy` ile CLI'ı kur. Ardından proje klasöründe `graphify claude install --project` çalıştır. Bu entegrasyon proje koduna dokunmadan proje ayarları ekleyebilir; önce ilgili [Graphify kurulum belgelerini](https://github.com/Graphify-Labs/graphify#install) incele. Claude hook onayı gösterirse kullanıcı karar verir. Komut bulunamazsa aynı belgelerdeki PATH adımlarına bak.
+**Graphify (isteğe bağlı):** Standart Claude Code kurulumu proje talimatlarını günceller ve `.claude/settings.json` dosyasına otomatik çalışan hook'lar yazar. Yalnızca alıcı bu değişiklikleri önceden açıkça onaylarsa [Graphify adımlarını](CLAUDE-SKILLS.md#graphify-ayrı-onayla) uygula.
 
 ## 3. Creator Stack, LangGraph, RTK ve Skills CLI
 
@@ -70,4 +70,4 @@ bash video/smoke-test.sh /tmp/6338-video-smoke.mp4
 
 REA burada kurulum kaydı olarak yer alır, diğer araçlar için gerekmez. Kullanıcı özellikle onaylarsa [REA'nın resmî kurulum sayfasından](https://rea.tools/get-started/) Claude Code'u seç. MCP kaydını ve canlı bağlantıyı ayrı ayrı doğrula; yalnızca yükleyicinin bitmesini bağlantının çalıştığı sanma.
 
-Claude Code'u yeniden aç. Projede `/caveman`, `/find-skills`, `/ponytail`, `/impeccable`, `/graphify` ve `/creator-stack` komutlarının göründüğünü kontrol et. Sonuçta **kuruldu**, **test edildi** ve **eksik** durumlarını ayrı yaz. Bu rehber kurulum yolunu belgeler; alıcının bilgisayarında test yapıldığı anlamına gelmez.
+Claude Code'u yeniden aç. Projede `/caveman`, `/find-skills`, `/ponytail`, `/impeccable` ve `/creator-stack` komutlarının göründüğünü kontrol et. Graphify ayrıca kurulduysa `/graphify` komutunu da kontrol et. Sonuçta **kuruldu**, **test edildi** ve **eksik** durumlarını ayrı yaz. Bu rehber kurulum yolunu belgeler; alıcının bilgisayarında test yapıldığı anlamına gelmez.
